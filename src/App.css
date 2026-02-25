@@ -1,0 +1,166 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at 30% 20%, #111827 0%, #020617 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #e2e8f0;
+}
+
+/* Animated glowing background */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(150px);
+  opacity: 0.6;
+  z-index: 0;
+}
+
+body::before {
+  background: #3b82f6;
+  top: -100px;
+  left: -100px;
+  animation: float1 12s infinite alternate ease-in-out;
+}
+
+body::after {
+  background: #9333ea;
+  bottom: -120px;
+  right: -120px;
+  animation: float2 15s infinite alternate ease-in-out;
+}
+
+@keyframes float1 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(80px); }
+}
+
+@keyframes float2 {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-80px); }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 92%;
+  max-width: 800px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HEADING WITH ANIMATED GRADIENT ===== */
+h1 {
+  font-size: 36px;
+  margin-bottom: 35px;
+  background: linear-gradient(90deg, #3b82f6, #9333ea, #06b6d4);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 6s infinite linear;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% }
+  100% { background-position: 300% }
+}
+
+/* ===== QUOTE CARD ===== */
+.quote-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(25px);
+  padding: 45px;
+  border-radius: 28px;
+  margin: 35px 0;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+  transition: 0.5s ease;
+  overflow: hidden;
+}
+
+/* Shimmer border */
+.quote-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #3b82f6, #9333ea, #06b6d4);
+  z-index: -1;
+  animation: rotateBorder 6s linear infinite;
+}
+
+@keyframes rotateBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Smooth fade animation for quote */
+.quote {
+  font-size: 24px;
+  line-height: 1.9;
+  animation: fadeIn 0.8s ease;
+}
+
+.author {
+  margin-top: 22px;
+  font-style: italic;
+  color: #94a3b8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BUTTONS ===== */
+button {
+  margin: 12px;
+  padding: 14px 32px;
+  border-radius: 60px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #3b82f6, #9333ea);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(147, 51, 234, 0.8);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== LIKED CARDS ===== */
+.liked-card {
+  background: rgba(255, 255, 255, 0.08);
+  margin: 16px 0;
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  transition: 0.3s ease;
+}
+
+.liked-card:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 30px rgba(147, 51, 234, 0.5);
+}
